@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TADHANA</title>
+<meta name="claude:search" content="Simple, clean brand site for TADHANA, a Filipino streetwear label designed in Hawaii. White page, a top bar, a bright yellow hero with a big sun logo and a Welcome to Tadhana pill, a short about section, and a coming soon note for the first drop. No products yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: plain white store shell, one big bright yellow hero with the sun, wide uppercase type, nothing else. */
+:root{
+  --white:#ffffff; --gray:#f2f2f2; --ink:#141414; --sun:#ffc72c; --brown:#4a2f24;
+  --display:"Syncopate","Arial",sans-serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;margin:0;text-wrap:balance;letter-spacing:.02em}
+.wrap{width:min(1000px,100% - 32px);margin-inline:auto}
+</style>
+
+<style>
+.bar{background:var(--gray);text-align:center;padding:12px 16px;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.nav{border-bottom:1px solid #e4e4e4;background:var(--white);position:sticky;top:0;z-index:5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.14em;text-decoration:none}
+.nav nav{display:flex;gap:6px}
+.nav nav a{padding:8px 12px;border-radius:99px;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.nav nav a:hover{background:var(--sun)}
+.cartbtn{padding:8px 14px;border:2px solid var(--ink);background:transparent;border-radius:99px;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink)}.cartbtn:hover{background:var(--sun);border-color:var(--sun)}
+@media (max-width:480px){.logo{font-size:15px;letter-spacing:.08em}.nav nav a{padding:8px 6px;font-size:10px;letter-spacing:.04em}.cartbtn{padding:7px 10px;font-size:10px}}
+</style>
+<div class="bar">Drop 01 is coming soon</div>
+<header class="nav"><div class="wrap"><a class="logo" href="#top">TADHANA</a><nav aria-label="Sections"><a href="#about">About</a><a href="#soon">New</a><button type="button" id="cartbtn" class="cartbtn" aria-label="Open cart">Cart <span id="cc">0</span></button></nav></div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--sun);height:min(78vh,640px);min-height:420px;display:grid;place-items:center}
+.hero img{width:min(82vw,520px);height:auto;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pill{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:var(--white);padding:16px 30px;border-radius:99px;font-family:var(--display);font-size:clamp(12px,3.4vw,18px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+</style>
+<main id="top">
+<section class="hero" aria-label="Welcome">
+  <img src="sun-brown.png" alt="TADHANA sun logo" width="900" height="900">
+  <div class="pill">Welcome to Tadhana</div>
+</section>
+
+<style>
+.soon{padding:72px 0 40px;text-align:center}
+.soon h2{font-size:clamp(26px,6vw,44px);line-height:1.1;margin-bottom:36px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:left}
+.pc{display:flex;flex-direction:column;gap:10px}
+.pc .img{position:relative;aspect-ratio:1/1.1;background:var(--gray);display:grid;place-items:center;font-family:var(--display);font-size:clamp(56px,16vw,120px);color:#bdbdbd}
+.pc .tagc{color:var(--ink);position:absolute;left:0;top:0;background:var(--sun);padding:8px 12px;font-family:var(--display);font-size:11px;letter-spacing:.06em}
+.pc .n{font-family:var(--display);font-size:clamp(14px,3.6vw,18px);margin-top:4px}
+.pc .p{font-family:var(--display);font-size:clamp(18px,4.6vw,24px)}
+.pc .sz{display:flex;flex-wrap:wrap;gap:8px}
+.szb{padding:9px 13px;border:1px solid #dcdcdc;background:var(--white);font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}.szb:hover{border-color:var(--ink)}.szb[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.add{margin-top:6px;padding:14px;border:2px solid var(--ink);background:transparent;border-radius:99px;text-align:center;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer}.add:hover{background:var(--sun);border-color:var(--sun)}.hint{margin:0;min-height:1.3em;font-size:13px;color:var(--brown)}
+@media (max-width:520px){.grid2{gap:12px}}
+</style>
+<section class="soon" id="soon"><div class="wrap">
+  <h2>New!</h2>
+  <div class="grid2">
+    <article class="pc" data-id="p1"><div class="img" aria-hidden="true">??<span class="tagc">Coming soon</span></div><div class="n">??</div><div class="p">$??</div><div class="sz" role="group" aria-label="Choose a size"><button type="button" class="szb" aria-pressed="false" data-size="S">S</button><button type="button" class="szb" aria-pressed="false" data-size="M">M</button><button type="button" class="szb" aria-pressed="false" data-size="L">L</button><button type="button" class="szb" aria-pressed="false" data-size="XL">XL</button></div><button type="button" class="add">Add to cart</button><p class="hint" role="status"></p></article>
+    <article class="pc" data-id="p2"><div class="img" aria-hidden="true">??<span class="tagc">Coming soon</span></div><div class="n">??</div><div class="p">$??</div><div class="sz" role="group" aria-label="Choose a size"><button type="button" class="szb" aria-pressed="false" data-size="S">S</button><button type="button" class="szb" aria-pressed="false" data-size="M">M</button><button type="button" class="szb" aria-pressed="false" data-size="L">L</button><button type="button" class="szb" aria-pressed="false" data-size="XL">XL</button></div><button type="button" class="add">Add to cart</button><p class="hint" role="status"></p></article>
+  </div>
+</div></section>
+
+<style>
+.about{padding:40px 0 96px;text-align:center}
+.about h2{font-size:clamp(20px,4.5vw,32px);margin-bottom:18px}
+.about p{margin:0 auto 14px;max-width:46ch}
+.about .name{display:inline-block;margin-top:10px;padding:10px 20px;background:var(--sun);border-radius:99px;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <h2>About</h2>
+  <p>TADHANA is a Filipino streetwear brand designed in Hawaii. We make well-made clothes in small drops.</p>
+  <p>Tadhana is Tagalog for destiny.</p>
+  <span class="name">Small drops. Made to last.</span>
+</div></section>
+</main>
+
+<style>
+.join{padding:72px 0 64px;text-align:center;border-top:1px solid #e4e4e4}
+.join h2{font-size:clamp(22px,5.5vw,38px);line-height:1.15}
+.join p{margin:16px auto 28px;max-width:40ch;color:#555;font-size:15px}
+.join form{width:min(560px,100%);margin:0 auto;display:grid;gap:14px}
+.join input{width:100%;padding:18px 20px;border:1px solid #dcdcdc;background:#f5f5f5;font:inherit;font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:0}
+.join input::placeholder{color:#8a8a8a}
+.join button{width:100%;padding:18px;border:2px solid var(--ink);background:transparent;border-radius:99px;font-family:var(--display);font-size:16px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.join button:hover{background:var(--sun);border-color:var(--sun)}
+.join .msg{min-height:1.4em;margin:0;font-size:14px;color:var(--brown)}
+.brand{border-top:1px solid #e4e4e4;padding:84px 0 56px;text-align:center}
+.brand img{width:140px;height:auto;display:block;margin:0 auto 28px}
+.brand .word{font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,64px);letter-spacing:.14em;color:var(--brown);line-height:1}
+.brand .ig{display:inline-block;margin-top:28px;padding:12px 22px;border:2px solid var(--ink);border-radius:99px;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none}.brand .ig:hover{background:var(--sun);border-color:var(--sun)}.brand small{display:block;margin-top:56px;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#666;line-height:1.8}
+.totop{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:var(--white);padding:24px;font-family:var(--display);font-size:13px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+.totop:hover{background:var(--brown)}
+</style>
+<section class="join" aria-labelledby="jt"><div class="wrap">
+  <h2 id="jt">Welcome to Tadhana</h2>
+  <p>Sign up for TADHANA updates to hear about our first drop.</p>
+  <form id="f" novalidate>
+    <label class="sr" for="em" style="position:absolute;left:-9999px">Email address</label>
+    <input id="em" type="email" placeholder="Enter your email address" autocomplete="email">
+    <button type="submit">Subscribe</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</div></section>
+<section class="brand"><div class="wrap">
+  <img src="sun-brown.png" alt="" width="1000" height="1000">
+  <div class="word">TADHANA</div>
+  <a class="ig" href="https://www.instagram.com/tadhana.szn/" target="_blank" rel="noopener">Instagram @tadhana.szn</a>
+  <small>Copyright &copy; 2026, TADHANA.<br>Designed in Hawaii.</small>
+</div></section>
+<a class="totop" href="#top"><span aria-hidden="true">&uarr;</span> Top</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('msg').textContent='Signups are not open yet. Check back soon.';
+});
+</script>
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--white);z-index:21;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dr header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #e4e4e4}
+.dr h3{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.dr .x{border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
+.dr .lines{flex:1;overflow:auto;padding:8px 20px}
+.dr .empty{color:#666;padding:24px 0}
+.ln{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #eee}
+.ln .th{width:64px;height:70px;background:var(--gray);display:grid;place-items:center;font-family:var(--display);color:#bdbdbd;font-size:22px}
+.ln b{font-family:var(--display);font-weight:400;font-size:13px;display:block}
+.ln .meta{font-size:14px;color:#555;margin:2px 0 8px}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:30px;height:30px;border:1px solid #cfcfcf;background:var(--white);cursor:pointer;font-size:16px;color:var(--ink)}
+.q .rm{width:auto;padding:0 10px;font-size:12px;border:0;text-decoration:underline;color:#555}
+.dr footer{padding:18px 20px 24px;border-top:1px solid #e4e4e4;display:grid;gap:10px}
+.dr .tot{display:flex;justify-content:space-between;font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.dr .co{padding:16px;border:2px solid #cfcfcf;border-radius:99px;background:transparent;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8a8a;cursor:not-allowed}
+.dr .note{margin:0;font-size:13px;color:#666;text-align:center}
+.dr .co.on{width:100%;box-sizing:border-box;color:var(--ink);border-color:var(--ink);cursor:pointer;background:transparent;text-align:center;text-decoration:none;display:block}
+.dr .co.on:hover{background:var(--sun);border-color:var(--sun)}
+.dr form{display:grid;gap:10px}.dr label{display:grid;gap:4px;font-size:13px;color:#555}
+.dr input,.dr textarea,.dr select{font:inherit;font-size:16px;padding:10px;border:1px solid #cfcfcf;border-radius:8px;color:var(--ink);background:var(--white);width:100%;box-sizing:border-box}
+.dr .mk{padding:14px;border:0;border-radius:99px;background:var(--ink);color:var(--white);font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+#rl{display:grid;gap:10px}#fr{width:100%;height:560px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:10px;background:#fff}#fr{width:100%;height:560px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:10px;background:#fff}.dr [hidden]{display:none!important}.dr footer{max-height:62vh;overflow:auto}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Cart" aria-hidden="true"><header><h3>Your cart</h3><button type="button" class="x" id="cx" aria-label="Close cart">&times;</button></header><div class="lines" id="lines"></div><footer><div class="tot"><span>Subtotal</span><span>$??</span></div><button type="button" class="co on" id="rsv">Reserve &middot; meet up</button><form id="rf" hidden><label>Your name<input id="rn" autocomplete="name" maxlength="60"></label><label>Phone or Instagram<input id="rc" maxlength="60"></label><label>How will you pay?<select id="rp"><option>Cash</option><option>Venmo</option><option>Apple Pay</option></select></label><button type="submit" class="mk">Continue</button></form><div id="rm" hidden><p class="note">Press Submit on the form below. If it does not show, tap the button under it.</p><iframe id="fr" title="Order form" hidden></iframe><div id="rl"></div></div>
+<p class="note" id="nt">Meet up only for now, no shipping. Pay cash, Venmo or Apple Pay.</p></footer></aside>
+<script>
+(function(){
+  var KEY='tadhana-cart', cart=[], sizes={};
+  try{ var s=localStorage.getItem(KEY); if(s) cart=JSON.parse(s)||[]; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cart)); }catch(e){} }
+  var dr=document.getElementById('dr'), ov=document.getElementById('ov'), lines=document.getElementById('lines'), cc=document.getElementById('cc');
+  function open(){ dr.classList.add('on'); ov.classList.add('on'); dr.setAttribute('aria-hidden','false'); document.getElementById('cx').focus(); }
+  function close(){ dr.classList.remove('on'); ov.classList.remove('on'); dr.setAttribute('aria-hidden','true'); }
+  function render(){
+    var n=0; lines.textContent='';
+    cart.forEach(function(it,i){ n+=it.qty;
+      var row=document.createElement('div'); row.className='ln';
+      var th=document.createElement('div'); th.className='th'; th.textContent='??';
+      var box=document.createElement('div');
+      var b=document.createElement('b'); b.textContent='?? \u00b7 $??';
+      var m=document.createElement('div'); m.className='meta'; m.textContent='Size '+it.size;
+      var q=document.createElement('div'); q.className='q';
+      function btn(t,fn,cls,lbl){ var x=document.createElement('button'); x.type='button'; x.textContent=t; if(cls) x.className=cls; x.setAttribute('aria-label',lbl); x.onclick=fn; return x; }
+      var qty=document.createElement('span'); qty.textContent=it.qty;
+      q.appendChild(btn('\u2212',function(){ it.qty--; if(it.qty<1) cart.splice(i,1); save(); render(); },'','Less'));
+      q.appendChild(qty);
+      q.appendChild(btn('+',function(){ it.qty++; save(); render(); },'','More'));
+      q.appendChild(btn('Remove',function(){ cart.splice(i,1); save(); render(); },'rm','Remove item'));
+      box.appendChild(b); box.appendChild(m); box.appendChild(q); row.appendChild(th); row.appendChild(box); lines.appendChild(row);
+    });
+    if(!cart.length){ var e=document.createElement('p'); e.className='empty'; e.textContent='Your cart is empty.'; lines.appendChild(e); }
+    cc.textContent=n;
+  }
+  document.querySelectorAll('.pc').forEach(function(card){
+    var id=card.getAttribute('data-id'), hint=card.querySelector('.hint');
+    card.querySelectorAll('.szb').forEach(function(b){
+      b.addEventListener('click',function(){
+        card.querySelectorAll('.szb').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true'); sizes[id]=b.getAttribute('data-size'); hint.textContent='';
+      });
+    });
+    card.querySelector('.add').addEventListener('click',function(){
+      var sz=sizes[id]; if(!sz){ hint.textContent='Pick a size first.'; return; }
+      var f=cart.filter(function(c){ return c.id===id && c.size===sz; })[0];
+      if(f) f.qty++; else cart.push({id:id,size:sz,qty:1});
+      save(); render(); hint.textContent='Added to cart.'; setTimeout(function(){ hint.textContent=''; },1800);
+    });
+  });
+  document.getElementById('cartbtn').addEventListener('click',open);
+  document.getElementById('cx').addEventListener('click',close);
+  ov.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+
+  var rsv=document.getElementById('rsv'), rf=document.getElementById('rf'), rm=document.getElementById('rm');
+  rsv.addEventListener('click',function(){
+    if(!cart.length){ document.getElementById('nt').textContent='Your cart is empty. Add something first.'; return; }
+    rf.hidden=false; rm.hidden=true; document.getElementById('rn').focus();
+  });
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSc02ntv9ZMLUq01oE8BOCEMJgXR7SSzPNqniX16-EIKR4uIag/viewform?usp=pp_url';
+  var rl=document.getElementById('rl');
+  rf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('rn').value.trim(), c=document.getElementById('rc').value.trim(), pay=document.getElementById('rp').value.toUpperCase();
+    if(!n||!c){ document.getElementById('nt').textContent='Add your name and a phone or Instagram.'; return; }
+    rl.textContent=''; var fr=document.getElementById('fr'); fr.hidden=true; fr.removeAttribute('src'); 
+    cart.forEach(function(it,ix){
+      var u=FORM+'&entry.1262901929='+encodeURIComponent(n)+'&entry.547515476='+encodeURIComponent(c)+'&entry.1477148380='+it.qty+'&entry.1730186531='+encodeURIComponent(pay);
+      if(it.size!=='XL') u+='&entry.610149112='+encodeURIComponent(it.size);
+      var a=document.createElement('a'); a.className='co on'; a.href=u; a.target='_blank'; a.rel='noopener';
+      a.textContent='Send order: size '+it.size+' x'+it.qty; rl.appendChild(a);
+      if(ix===0){ fr.src=u+'&embedded=true'; fr.hidden=false; }
+    });
+    rf.hidden=true; rm.hidden=false;
+    document.getElementById('nt').textContent='Meet up only for now, no shipping. We will text you.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>
