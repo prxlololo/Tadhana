@@ -6,7 +6,7 @@
 <title>TADHANA · Filipino streetwear designed in Hawaii</title>
 <meta name="description" content="TADHANA is a Filipino streetwear brand designed in Hawaii. Destiny, worn. Drop 01 coming soon.">
 <meta name="theme-color" content="#ffc72c">
-<link rel="icon" href="favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TADHANA">
 <meta property="og:title" content="TADHANA · Destiny, worn.">
@@ -311,15 +311,33 @@ h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;mar
 <span class="kick rv">@tadhanaszn</span><h2 class="rv" style="font-size:clamp(24px,5vw,42px);margin-top:10px">Follow the journey</h2>
 <div class="igrow"><a href="https://www.instagram.com/tadhanaszn/" target="_blank" rel="noopener" aria-label="Instagram post 1 on @tadhanaszn"><div class="ph"><span>Post</span></div></a><a href="https://www.instagram.com/tadhanaszn/" target="_blank" rel="noopener" aria-label="Instagram post 2 on @tadhanaszn"><div class="ph"><span>Post</span></div></a><a href="https://www.instagram.com/tadhanaszn/" target="_blank" rel="noopener" aria-label="Instagram post 3 on @tadhanaszn"><div class="ph"><span>Post</span></div></a></div>
 <a class="btn" style="margin-top:28px" href="https://www.instagram.com/tadhanaszn/" target="_blank" rel="noopener">Follow on Instagram</a></div></section>
+<style>
+.tk .tkf{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.tk .formkit-input{flex:1 1 240px;padding:17px 20px;border:2px solid var(--ink);border-radius:99px;background:var(--white);font:inherit;font-size:16px;color:var(--ink)}
+.tk .formkit-submit{flex:0 0 auto;position:relative}
+.tk .formkit-spinner{display:none}.tk .formkit-submit[data-active] .formkit-spinner{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;gap:4px}
+.tk .formkit-spinner>div{width:7px;height:7px;border-radius:50%;background:var(--sun);animation:tkb 1s infinite ease-in-out both}.tk .formkit-spinner>div:nth-child(2){animation-delay:.15s}.tk .formkit-spinner>div:nth-child(3){animation-delay:.3s}
+.tk .formkit-submit[data-active] span{opacity:0}
+@keyframes tkb{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+.tk .formkit-alert{list-style:none;margin:0 0 12px;padding:12px 16px;border-radius:12px;font-size:14px;width:100%}
+.tk .formkit-alert:empty{display:none}
+.tk .formkit-alert-error{background:#fff3ec;color:#a33a0e}
+.tk .formkit-alert-success{background:var(--white);color:var(--brown);font-weight:600}
+@media (max-width:480px){.tk .formkit-submit{flex:1 1 100%}}
+</style>
+<script src="https://f.convertkit.com/ckjs/ck.5.js" defer></script>
 <section class="join" aria-labelledby="jt"><div class="wrap">
   <span class="kick">Stay in the loop</span>
   <h2 id="jt" style="margin-top:10px">Be first for Drop 01</h2>
-  <p>The fastest way to hear about drops is Instagram. Email signups are opening soon.</p>
-  <form id="f" novalidate>
-    <label for="em" style="position:absolute;left:-9999px">Email address</label>
-    <input id="em" type="email" placeholder="Your email" autocomplete="email">
-    <button type="submit" class="btn">Notify me</button>
-    <p class="msg" id="msg" role="status"></p>
+  <p>Get drop dates, restocks and first access, straight to your inbox.</p>
+  <form id="f" action="https://app.kit.com/forms/10343759/subscriptions" class="seva-form formkit-form tk" method="post" data-sv-form="10343759" data-uid="7c8378e0e9" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Salamat! ☀️ Check your inbox and tap the link to confirm. You&#39;re almost on the list.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:true,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}">
+    <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+    <div data-element="fields" class="seva-fields formkit-fields tkf">
+      <label for="em" style="position:absolute;left:-9999px">Email address</label>
+      <input id="em" class="formkit-input" name="email_address" type="email" placeholder="Your email" autocomplete="email" required>
+      <button data-element="submit" class="formkit-submit btn"><div class="formkit-spinner"><div></div><div></div><div></div></div><span>Notify me</span></button>
+    </div>
+    <p class="msg">No spam. Unsubscribe anytime.</p>
   </form>
 </div></section>
 <footer class="foot"><div class="wrap">
@@ -366,7 +384,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;mar
 </div></div>
 <div class="toast" id="toast" role="status"><span id="tt">Added to cart</span><button type="button" id="tv">View</button></div>
 <script>
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='Email signups open soon. For now, follow @tadhanaszn on Instagram.';});
+
 (function(){
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12}):null;
   document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms'; if(io) io.observe(el); else el.classList.add('in');});
