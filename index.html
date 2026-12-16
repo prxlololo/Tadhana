@@ -153,10 +153,28 @@ document.getElementById('f').addEventListener('submit',function(e){
 .dr form{display:grid;gap:10px}.dr label{display:grid;gap:4px;font-size:13px;color:#555}
 .dr input,.dr textarea,.dr select{font:inherit;font-size:16px;padding:10px;border:1px solid #cfcfcf;border-radius:8px;color:var(--ink);background:var(--white);width:100%;box-sizing:border-box}
 .dr .mk{padding:14px;border:0;border-radius:99px;background:var(--ink);color:var(--white);font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-#rl{display:grid;gap:10px}#fr{width:100%;height:560px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:10px;background:#fff}#fr{width:100%;height:560px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:10px;background:#fff}.dr [hidden]{display:none!important}.dr footer{max-height:62vh;overflow:auto}
+#rl{display:grid;gap:10px}#fr{width:100%;height:560px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:10px;background:#fff}#fr{width:100%;height:560px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:10px;background:#fff}.dr.ck .lines,.dr.ck .tot,.dr.ck #rsv,.dr.ck #nt{display:none!important}
+.dr.ck footer{flex:1;max-height:none;overflow:hidden;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;border-top:0}
+.dr.ck #rm{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.dr.ck #rm[hidden]{display:none!important}
+.dr.ck #fr{flex:1;min-height:0;height:auto;margin:0;border:0}
+.dr.ck #rm .note{font-size:12px}
+.dr.ck #rl{display:flex;justify-content:center}
+.dr.ck #rl a{border:0;padding:4px;font-family:inherit;font-size:12px;letter-spacing:0;text-transform:none;text-decoration:underline;color:#666;width:auto}
+#bk{display:none;border:0;background:transparent;font:inherit;font-size:13px;text-decoration:underline;color:#555;cursor:pointer;padding:4px 0;text-align:left}
+.dr.ck #bk{display:block}
+.ban{display:none}
+.dr.ck .ban{display:block;position:relative;overflow:hidden;background:var(--sun);border-radius:10px;padding:22px 18px;flex:none}
+.dr.ck .ban span{display:block;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.14em;color:var(--brown);position:relative;z-index:1}
+.dr.ck .ban small{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);position:relative;z-index:1}
+.dr.ck .ban img{position:absolute;right:-46px;top:-46px;width:150px;height:150px;opacity:1}
+.dr.ck footer{background:#f6f5f5}
+.dr.ck #fr{background:#f6f5f5}
+.dr.ck #rm .note{display:none}
+.dr [hidden]{display:none!important}.dr footer{max-height:62vh;overflow:auto}
 </style>
 <div class="ov" id="ov"></div>
-<aside class="dr" id="dr" aria-label="Cart" aria-hidden="true"><header><h3>Your cart</h3><button type="button" class="x" id="cx" aria-label="Close cart">&times;</button></header><div class="lines" id="lines"></div><footer><div class="tot"><span>Subtotal</span><span>$??</span></div><button type="button" class="co on" id="rsv">Reserve &middot; meet up</button><form id="rf" hidden><label>Your name<input id="rn" autocomplete="name" maxlength="60"></label><label>Phone or Instagram<input id="rc" maxlength="60"></label><label>How will you pay?<select id="rp"><option>Cash</option><option>Venmo</option><option>Apple Pay</option></select></label><button type="submit" class="mk">Continue</button></form><div id="rm" hidden><p class="note">Press Submit on the form below. If it does not show, tap the button under it.</p><iframe id="fr" title="Order form" hidden></iframe><div id="rl"></div></div>
+<aside class="dr" id="dr" aria-label="Cart" aria-hidden="true"><header><h3>Your cart</h3><button type="button" class="x" id="cx" aria-label="Close cart">&times;</button></header><div class="lines" id="lines"></div><footer><div class="tot"><span>Subtotal</span><span>$??</span></div><button type="button" class="co on" id="rsv">Reserve &middot; meet up</button><form id="rf" hidden><label>Your name<input id="rn" autocomplete="name" maxlength="60"></label><label>Phone or Instagram<input id="rc" maxlength="60"></label><label>How will you pay?<select id="rp"><option>Cash</option><option>Venmo</option><option>Apple Pay</option></select></label><button type="submit" class="mk">Continue</button></form><div id="rm" hidden><div class="ban" aria-hidden="true"><span>TADHANA</span><small>Drop 01 &middot; Reserve yours</small><img src="sun-brown.png" alt="" width="200" height="200"></div><button type="button" id="bk">&larr; Back to cart</button><p class="note">Press Submit at the bottom of the form to send your order.</p><iframe id="fr" title="Order form" hidden></iframe><div id="rl"></div></div>
 <p class="note" id="nt">Meet up only for now, no shipping. Pay cash, Venmo or Apple Pay.</p></footer></aside>
 <script>
 (function(){
@@ -165,7 +183,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cart)); }catch(e){} }
   var dr=document.getElementById('dr'), ov=document.getElementById('ov'), lines=document.getElementById('lines'), cc=document.getElementById('cc');
   function open(){ dr.classList.add('on'); ov.classList.add('on'); dr.setAttribute('aria-hidden','false'); document.getElementById('cx').focus(); }
-  function close(){ dr.classList.remove('on'); ov.classList.remove('on'); dr.setAttribute('aria-hidden','true'); }
+  function close(){ dr.classList.remove('ck'); rf.hidden=true; rm.hidden=true; dr.classList.remove('on'); ov.classList.remove('on'); dr.setAttribute('aria-hidden','true'); }
   function render(){
     var n=0; lines.textContent='';
     cart.forEach(function(it,i){ n+=it.qty;
@@ -207,6 +225,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 
   var rsv=document.getElementById('rsv'), rf=document.getElementById('rf'), rm=document.getElementById('rm');
+  document.getElementById('bk').addEventListener('click',function(){ dr.classList.remove('ck'); rm.hidden=true; document.getElementById('fr').removeAttribute('src'); });
   rsv.addEventListener('click',function(){
     if(!cart.length){ document.getElementById('nt').textContent='Your cart is empty. Add something first.'; return; }
     rf.hidden=false; rm.hidden=true; document.getElementById('rn').focus();
@@ -222,10 +241,10 @@ document.getElementById('f').addEventListener('submit',function(e){
       var u=FORM+'&entry.1262901929='+encodeURIComponent(n)+'&entry.547515476='+encodeURIComponent(c)+'&entry.1477148380='+it.qty+'&entry.1730186531='+encodeURIComponent(pay);
       if(it.size!=='XL') u+='&entry.610149112='+encodeURIComponent(it.size);
       var a=document.createElement('a'); a.className='co on'; a.href=u; a.target='_blank'; a.rel='noopener';
-      a.textContent='Send order: size '+it.size+' x'+it.qty; rl.appendChild(a);
+      a.textContent='Form not showing? Open it here (size '+it.size+' x'+it.qty+')'; rl.appendChild(a);
       if(ix===0){ fr.src=u+'&embedded=true'; fr.hidden=false; }
     });
-    rf.hidden=true; rm.hidden=false;
+    rf.hidden=true; rm.hidden=false; dr.classList.add('ck');
     document.getElementById('nt').textContent='Meet up only for now, no shipping. We will text you.';
   });
   render();
